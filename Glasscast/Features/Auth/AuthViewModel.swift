@@ -4,12 +4,7 @@ import Combine
 
 @MainActor
 final class AuthViewModel: ObservableObject {
-    enum Mode: String, CaseIterable {
-        case signIn = "Sign In"
-        case signUp = "Sign Up"
-    }
-
-    @Published var mode: Mode = .signIn
+    @Published var mode: AuthMode = .signIn
     @Published var email: String = ""
     @Published var password: String = ""
     @Published var isLoading: Bool = false
@@ -40,7 +35,7 @@ final class AuthViewModel: ObservableObject {
                     isAuthenticated = true
                 case .signUp:
                     try await authService.signUp(email: email, password: password)
-                    errorMessage = "Check your email to confirm your account, then sign in."
+                    isAuthenticated = true
                 }
             } catch {
                 errorMessage = error.localizedDescription

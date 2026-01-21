@@ -11,7 +11,6 @@
 		1FE4A9812F20D6A300E911E9 /* Functions in Frameworks */ = {isa = PBXBuildFile; productRef = 1FE4A9802F20D6A300E911E9 /* Functions */; };
 		1FE4A9832F20D6A300E911E9 /* PostgREST in Frameworks */ = {isa = PBXBuildFile; productRef = 1FE4A9822F20D6A300E911E9 /* PostgREST */; };
 		1FE4A9852F20D6A300E911E9 /* Realtime in Frameworks */ = {isa = PBXBuildFile; productRef = 1FE4A9842F20D6A300E911E9 /* Realtime */; };
-		1FE4A9872F20D6A300E911E9 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 1FE4A9862F20D6A300E911E9 /* Storage */; };
 		1FE4A9892F20D6A300E911E9 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 1FE4A9882F20D6A300E911E9 /* Supabase */; };
 /* End PBXBuildFile section */
 
@@ -49,7 +48,6 @@
 				1FE4A9812F20D6A300E911E9 /* Functions in Frameworks */,
 				1FE4A9892F20D6A300E911E9 /* Supabase in Frameworks */,
 				1FE4A97F2F20D6A300E911E9 /* Auth in Frameworks */,
-				1FE4A9872F20D6A300E911E9 /* Storage in Frameworks */,
 				1FE4A9852F20D6A300E911E9 /* Realtime in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -97,7 +95,6 @@
 				1FE4A9802F20D6A300E911E9 /* Functions */,
 				1FE4A9822F20D6A300E911E9 /* PostgREST */,
 				1FE4A9842F20D6A300E911E9 /* Realtime */,
-				1FE4A9862F20D6A300E911E9 /* Storage */,
 				1FE4A9882F20D6A300E911E9 /* Supabase */,
 			);
 			productName = Glasscast;
@@ -312,6 +309,8 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				supabase_anon_key = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpuYXhpYnp4dWZvdXZkanppbm9zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg5ODI0MTQsImV4cCI6MjA4NDU1ODQxNH0.-6wPwfgWYsgv1S016se1kLGjqYssRx7VyCIJUQXBS4s";
 				supabase_url = "https://jnaxibzxufouvdjzinos.supabase.co";
+				weather_api_base_url = "https://api.weatherapi.com/v1";
+				weather_api_key = 4703dc1f0f6541e7885110825262101;
 			};
 			name = Debug;
 		};
@@ -346,6 +345,8 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				supabase_anon_key = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpuYXhpYnp4dWZvdXZkanppbm9zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg5ODI0MTQsImV4cCI6MjA4NDU1ODQxNH0.-6wPwfgWYsgv1S016se1kLGjqYssRx7VyCIJUQXBS4s";
 				supabase_url = "https://jnaxibzxufouvdjzinos.supabase.co";
+				weather_api_base_url = "https://api.weatherapi.com/v1";
+				weather_api_key = 4703dc1f0f6541e7885110825262101;
 			};
 			name = Release;
 		};
@@ -403,11 +404,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 1FE4A97D2F20D6A300E911E9 /* XCRemoteSwiftPackageReference "supabase-swift" */;
 			productName = Realtime;
-		};
-		1FE4A9862F20D6A300E911E9 /* Storage */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 1FE4A97D2F20D6A300E911E9 /* XCRemoteSwiftPackageReference "supabase-swift" */;
-			productName = Storage;
 		};
 		1FE4A9882F20D6A300E911E9 /* Supabase */ = {
 			isa = XCSwiftPackageProductDependency;

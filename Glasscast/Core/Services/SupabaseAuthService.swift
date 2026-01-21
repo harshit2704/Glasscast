@@ -5,6 +5,9 @@ import Supabase
 protocol AuthServicing {
     func signIn(email: String, password: String) async throws
     func signUp(email: String, password: String) async throws
+    func hasValidSession() async -> Bool
+    func signOut() async throws
+    func currentUserEmail() async -> String?
 }
 
 enum AuthError: LocalizedError {
@@ -37,12 +40,9 @@ struct SupabaseConfig {
 }
 
 final class SupabaseAuthService: AuthServicing {
-    #if canImport(Supabase)
     private let client: SupabaseClient
-    #endif
 
     init() {
-        #if canImport(Supabase)
         guard
             let url = URL(string: SupabaseConfig.urlString),
             SupabaseConfig.anonKey.isEmpty == false
@@ -51,30 +51,43 @@ final class SupabaseAuthService: AuthServicing {
         }
 
         client = SupabaseClient(supabaseURL: url, supabaseKey: SupabaseConfig.anonKey)
-        #endif
     }
 
     func signIn(email: String, password: String) async throws {
-        #if canImport(Supabase)
         do {
             _ = try await client.auth.signIn(email: email, password: password)
         } catch {
             throw error
         }
-        #else
-        throw AuthError.missingSupabaseSDK
-        #endif
     }
 
     func signUp(email: String, password: String) async throws {
-        #if canImport(Supabase)
         do {
             _ = try await client.auth.signUp(email: email, password: password)
         } catch {
             throw error
         }
-        #else
-        throw AuthError.missingSupabaseSDK
-        #endif
+    }
+
+    func hasValidSession() async -> Bool {
+        do {
+            let session = try await client.auth.session
+            return session != nil
+        } catch {
+            return false
+        }
+    }
+
+    func signOut() async throws {
+        try await client.auth.signOut()
+    }
+
+    func currentUserEmail() async -> String? {
+        do {
+            let session = try await client.auth.session
+            return session.user.email
+        } catch {
+            return nil
+        }
     }
 }
