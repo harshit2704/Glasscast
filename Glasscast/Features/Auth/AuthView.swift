@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AuthView: View {
     @StateObject var viewModel: AuthViewModel
+    var onAuthenticated: (() -> Void)? = nil
     @FocusState private var focusedField: Field?
     @State private var showPassword: Bool = false
 
@@ -28,6 +29,11 @@ struct AuthView: View {
             .padding(.top, 40)
             .padding(.bottom, 24)
         }
+        .onChange(of: viewModel.isAuthenticated) { isAuthenticated in
+            if isAuthenticated {
+                onAuthenticated?()
+            }
+        }
     }
 }
 
@@ -35,11 +41,9 @@ private extension AuthView {
     var radialBackground: some View {
         LinearGradient(
             colors: [
-                Color.black,
-                
-                Color.blue,
-                
-                Color.red
+                Color.blue.opacity(0.9),
+                Color.purple,
+                Color.pink
             ],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
@@ -76,12 +80,15 @@ private extension AuthView {
         VStack(spacing: 20) {
             VStack(alignment: .leading, spacing: 12) {
                 Picker("", selection: $viewModel.mode) {
-                    ForEach(AuthViewModel.Mode.allCases, id: \.self) { mode in
+                    ForEach(AuthMode.allCases, id: \.self) { mode in
                         Text(mode.rawValue).tag(mode)
                     }
                 }
                 .glassEffect(.clear)
                 .pickerStyle(.segmented)
+                .onChange(of: viewModel.mode) { oldValue, newValue in
+                    viewModel.errorMessage = nil
+                }
                 .padding(.bottom, 4)
 
                 VStack(spacing: 14) {
@@ -175,10 +182,12 @@ private extension AuthView {
                     SecureField(title, text: text)
                         .foregroundStyle(.white)
                         .textContentType(.password)
+                        .tint(.white)
                 } else {
                     TextField(title, text: text)
                         .foregroundStyle(.white)
                         .textContentType(.emailAddress)
+                        .tint(.white)
                 }
 
                 trailing()
